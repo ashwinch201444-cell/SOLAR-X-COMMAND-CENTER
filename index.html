@@ -1,1 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLAR-X COMMAND CENTER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<aside class="sidebar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">☀</span>
+    <div><strong>SOLAR-X</strong><small>COMMAND CENTER</small></div>
+  </div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#dashboard"><i aria-hidden="true">◈</i><span>Dashboard</span></a>
+    <a href="#control"><i aria-hidden="true">✥</i><span>Robot Control</span></a>
+    <a href="#assistant"><i aria-hidden="true">✦</i><span>AI Assistant</span></a>
+    <a href="#history"><i aria-hidden="true">☰</i><span>Activity History</span></a>
+    <a href="#monitoring"><i aria-hidden="true">◉</i><span>System Monitoring</span></a>
+    <a href="#settings"><i aria-hidden="true">⚙</i><span>Settings</span></a>
+  </nav>
+  <footer><b>SOLAR-X SYSTEM</b><br>VERSION 1.0</footer>
+</aside>
+
+<div class="shell">
+  <header class="topbar">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="top-right">
+      <span class="pill ok"><i class="dot"></i>SYSTEM ONLINE</span>
+      <span class="pill sun">DEMO MODE</span>
+      <span class="operator"><i aria-hidden="true">◉</i>OPERATOR</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section class="page" id="page-dashboard">
+      <div class="hero"><h2>WELCOME TO SOLAR-X</h2><p>Intelligent Robotics Command and Monitoring System.</p></div>
+      <div class="grid">
+        <article class="card">
+          <h3>ROBOT STATUS</h3>
+          <div class="kv"><span>Robot name</span><b data-bind="robotName"></b></div>
+          <div class="kv"><span>Connection</span><b>Not connected</b></div>
+          <div class="kv"><span>Operating mode</span><b>Simulation</b></div>
+          <div class="kv"><span>Current action</span><b class="accent" data-bind="action"></b></div>
+        </article>
+        <article class="card">
+          <h3>BATTERY STATUS <span class="tag sim">SIMULATED DATA</span></h3>
+          <div class="big" data-bind="battery"></div>
+          <div class="battery"><div class="bar"><i></i></div></div>
+        </article>
+        <article class="card">
+          <h3>WIRELESS CONNECTION <span class="tag sim">SIMULATED DATA</span></h3>
+          <div class="wifi" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="kv"><span>Status</span><b>Connected · demo network</b></div>
+          <div class="kv"><span>Signal</span><b data-bind="wifiSignal"></b></div>
+        </article>
+        <article class="card">
+          <h3>SYSTEM STATUS</h3>
+          <div class="kv"><span>Website</span><b class="good">Online</b></div>
+          <div class="kv"><span>Robot controller</span><b>Not connected</b></div>
+          <div class="kv"><span>Camera</span><b>Not connected</b></div>
+          <div class="kv"><span>AI assistant</span><b class="warn">Demo mode</b></div>
+        </article>
+        <article class="card span2">
+          <h3>ROBOT OVERVIEW</h3>
+          <svg class="robot" viewBox="0 0 240 160" role="img" aria-label="Top view of the SOLAR-X four-wheel robot">
+            <g class="wheel"><rect x="28" y="14" width="34" height="34" rx="7"/><rect x="178" y="14" width="34" height="34" rx="7"/><rect x="28" y="112" width="34" height="34" rx="7"/><rect x="178" y="112" width="34" height="34" rx="7"/></g>
+            <rect class="body" x="44" y="22" width="152" height="116" rx="14"/>
+            <rect class="panel" x="58" y="34" width="92" height="92" rx="6"/>
+            <path class="lines" d="M89 34v92M120 34v92M58 65h92M58 96h92"/>
+            <rect class="chip" x="160" y="78" width="26" height="40" rx="4"/><text x="173" y="101">ESP32</text>
+            <circle class="cam" cx="173" cy="48" r="10"/><text x="173" y="68">CAM</text>
+            <text x="104" y="84" class="panel-label">SOLAR</text>
+          </svg>
+        </article>
+        <article class="card span2">
+          <h3>RECENT ACTIVITY</h3>
+          <ul class="list" id="recentList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROBOT CONTROL -->
+    <section class="page" id="page-control" hidden>
+      <div class="hero"><h2>ROBOT CONTROL</h2><p>Simulation only. Commands are never sent to real motors.</p></div>
+      <div class="control-layout">
+        <article class="card">
+          <h3>DIRECTIONAL CONTROL <span class="tag sim">SIMULATION</span></h3>
+          <div class="dpad">
+            <button class="up" data-cmd="forward" aria-label="Forward">↑<small>FORWARD</small></button>
+            <button class="left" data-cmd="left" aria-label="Turn left">←<small>LEFT</small></button>
+            <button class="halt" data-cmd="stop" aria-label="Stop">■<small>STOP</small></button>
+            <button class="right" data-cmd="right" aria-label="Turn right">→<small>RIGHT</small></button>
+            <button class="down" data-cmd="backward" aria-label="Backward">↓<small>BACKWARD</small></button>
+          </div>
+        </article>
+        <div class="stack">
+          <article class="card">
+            <h3>ROBOT STATE</h3>
+            <div class="kv"><span>Robot name</span><b data-bind="robotName"></b></div>
+            <div class="kv"><span>Operating mode</span><b>Simulation</b></div>
+            <div class="kv"><span>Controller connection</span><b>Not connected</b></div>
+            <div class="kv"><span>Last command</span><b data-bind="lastCommand"></b></div>
+            <div class="kv"><span>Current state</span><b class="accent" data-bind="action"></b></div>
+          </article>
+          <article class="card">
+            <h3>COMMAND HISTORY</h3>
+            <ul class="list" id="commandList"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section class="page" id="page-assistant" hidden>
+      <div class="hero"><h2>SOLAR-X AI ASSISTANT <span class="tag sim">DEMO AI</span></h2><p>Your intelligent robotics assistant. Demo answers only; not connected to a real AI model.</p></div>
+      <article class="card chat">
+        <div id="chatLog" aria-live="polite"></div>
+        <p id="typing" class="muted" hidden>SOLAR-X is typing…</p>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Ask about status, battery, controls…" maxlength="300" aria-label="Message">
+          <button class="btn primary" id="sendBtn">Send</button>
+          <button class="btn danger" id="clearChat">Clear</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ACTIVITY HISTORY -->
+    <section class="page" id="page-history" hidden>
+      <div class="hero row"><div><h2>ACTIVITY HISTORY</h2><p>Newest activity first. Saved in this browser.</p></div><button class="btn danger" id="clearHistory">Clear history</button></div>
+      <article class="card"><ul class="list" id="historyList"></ul></article>
+    </section>
+
+    <!-- SYSTEM MONITORING -->
+    <section class="page" id="page-monitoring" hidden>
+      <div class="hero"><h2>SYSTEM MONITORING</h2><p>Yellow tags mark simulated values. No real hardware is connected, so no real readings exist yet.</p></div>
+      <div class="grid">
+        <article class="card"><h3>ROBOT <span class="tag">NO HARDWARE</span></h3>
+          <div class="kv"><span>Connection</span><b>Not connected</b></div>
+          <div class="kv"><span>Operating mode</span><b>Simulation</b></div>
+          <div class="kv"><span>Current action</span><b class="accent" data-bind="action"></b></div></article>
+        <article class="card"><h3>POWER <span class="tag sim">SIMULATED</span></h3>
+          <div class="kv"><span>Battery</span><b data-bind="battery"></b></div>
+          <div class="kv"><span>Power status</span><b data-bind="powerStatus"></b></div>
+          <div class="battery"><div class="bar"><i></i></div></div></article>
+        <article class="card"><h3>NETWORK <span class="tag sim">SIMULATED</span></h3>
+          <div class="wifi" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="kv"><span>Wi-Fi</span><b>Connected · demo network</b></div>
+          <div class="kv"><span>Signal strength</span><b data-bind="wifiSignal"></b></div></article>
+        <article class="card"><h3>CONTROLLER <span class="tag">NO HARDWARE</span></h3>
+          <div class="kv"><span>ESP32 status</span><b>Not detected</b></div>
+          <div class="kv"><span>Connection</span><b>Not connected</b></div></article>
+        <article class="card span2"><h3>CAMERA <span class="tag">NO HARDWARE</span></h3>
+          <div class="kv"><span>Camera status</span><b>Not connected</b></div>
+          <div class="cam-box">CAMERA NOT CONNECTED</div></article>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings" hidden>
+      <div class="hero"><h2>SETTINGS</h2><p>Saved in this browser and kept after refresh.</p></div>
+      <article class="card settings">
+        <label class="field"><span>Robot name</span><input type="text" id="setName" maxlength="20"></label>
+        <label class="field"><span>Interface theme</span>
+          <select id="setTheme"><option value="cyan">Electric Cyan</option><option value="blue">Deep Blue</option><option value="solar">Solar Gold</option></select></label>
+        <label class="field inline"><span>Sound notifications</span><input type="checkbox" id="setSound"></label>
+        <div class="actions"><button class="btn primary" id="saveSettings">Save settings</button><button class="btn danger" id="resetData">Reset demo data</button></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
